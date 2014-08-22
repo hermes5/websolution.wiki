@@ -46,6 +46,14 @@ wget https://gist.githubusercontent.com/sukharevd/6087988/raw/7f20d9ed40879ee329
 bash -x wildfly-install.sh
 </pre>
 
+Um auf die Administratorconsole (http://localhost:9990/console) Zugriff zu haben, ist ein User mit Administrator Rechten einzurichten.
+
+<pre>
+sudo -i
+cd /opt/wildfly
+bash bin/add-user.sh
+</pre>
+
 Damit der Server nicht nach jedem Systemstart manuell gestartet werden muss, ist es am einfachsten den Server als Service einzutragen. 
 
 <pre>
@@ -53,5 +61,6 @@ sudo update-rc.d wildfly defaults
 </pre>
 
 Für weitere Informationen siehe [http://sukharevd.net/wildfly-8-installation.html]
+
 
 
