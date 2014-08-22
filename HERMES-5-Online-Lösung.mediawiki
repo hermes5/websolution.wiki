@@ -19,15 +19,17 @@ Bei Installationprozess muss ein Administratorpassword gesetzt werden, welche zu
 
 HERMES Datenbank einrichten:
 <pre>
+# Aufruf mysql Shell
 mysql --user root --password <Administratorpassword>
 
+# in mysql Shell
+create schema hermes5;
+
 create user 'hermes5_db_admin' identified by '<my-secret-pwd>';
-grant alter, create, create view, create routine, delete, drop, index, insert, select, update 
-    on hermes5.* to 'hermes5_db_admin';
+grant alter, create, create view, create routine, delete, drop, index, insert, select, update on hermes5.* to 'hermes5_db_admin';
  
 create user 'hermes5_db_user' identified by '<my-secret-pwd>';
-grant select, insert, update 
-    on hermes5.* to 'hermes5_db_user';
+grant select, insert, update on hermes5.* to 'hermes5_db_user';
 </pre>
 
 === J2EE Applikationsserver ===
