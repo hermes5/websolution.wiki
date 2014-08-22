@@ -1,0 +1,55 @@
+== Installation Produktionsumgebung ==
+
+Nachfolgend wird die Installation der HERMES 5 Online Lösung auf Ubuntu beschrieben.
+
+Zusatzsoftware installieren
+<pre>
+# Java, Datenbank etc.
+sudo apt-get install git default-sdk maven
+</pre>
+
+=== Datenbank ===
+
+Der MySQL steht als Ubuntu Package zur Verfügung und kann wie folgt installiert werden.
+<pre>
+sudo apt-get install mysql-server
+</pre>
+
+Bei Installationprozess muss ein Administratorpassword gesetzt werden, welche zum Einrichten der HERMES Datenbank verwendet werden muss.
+
+HERMES Datenbank einrichten:
+<pre>
+mysql --user root --password <Administratorpassword>
+
+create user 'hermes5_db_admin' identified by '<my-secret-pwd>';
+grant alter, create, create view, create routine, delete, drop, index, insert, select, update 
+    on hermes5.* to 'hermes5_db_admin';
+ 
+create user 'hermes5_db_user' identified by '<my-secret-pwd>';
+grant select, insert, update 
+    on hermes5.* to 'hermes5_db_user';
+</pre>
+
+=== J2EE Applikationsserver ===
+
+Die HERMES 5 Onlinelösung verwendet den JBoss Server [http://wildfly.org/ wildfly] als Applikationsserver. Leider steht der Server nicht als Ubuntu Package zur Verfügung. Kann jedoch mit folgenden Installationsscript von github einfach installiert werden.
+
+Nach der Installation steht der Server auf http://localhost:28080 zur Verfügung.
+
+<pre>
+# J2EE Applikationserver (wildfly) installieren
+sudo -i 
+cd /tmp
+wget https://gist.githubusercontent.com/sukharevd/6087988/raw/7f20d9ed40879ee3294e5e689405a58ae7c0596e/wildfly-install.sh
+bash -x wildfly-install.sh
+</pre>
+
+Damit der Server nicht nach jedem Systemstart manuell gestartet werden muss, ist es am einfachsten den Server als Service einzutragen. 
+
+<pre>
+sudo update-rc.d wildfly defaults
+</pre>
+
+Für weitere Informationen siehe [http://sukharevd.net/wildfly-8-installation.html]
+
+
