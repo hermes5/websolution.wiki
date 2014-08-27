@@ -1,0 +1,78 @@
+Nach der Installation der benötigten Software/Applikationsserver kann mit der Konfiguration der HERMES 5 Web Anwenderlösung begonnen werden.
+
+== Webanwendung ==
+
+Die HERMES 5 Web Anwenderlösung steht als aufbereitetes [https://github.com/hermes5/websolution/wiki/Installation Web Archive] unter [https://github.com/hermes5/websolution/releases Releases] zur Verfügung.
+
+Dieses Web Archive ist in das entsprechende Verzeichnis (z.B. standalone/deployments) des Applikationsserver zu kopieren.
+
+== Datenbank ==
+
+Die HERMES Web Awenderlösung benötigt für deren Funktion einen Grunddatenbank. Diese ist von ... downzuladen und in die MySQL Datenbank zu importieren.
+
+== J2EE Applikationsserver ==
+
+Nachdem Web Archive und Datenbank vorbereitet sind, kann mit der Konfiguration des Applikationsserver begonnen werden.
+
+=== MySQL JDBC Treiber installieren ===
+
+Der MySQL JDBC Driver kann an das gleiche Ort kopiert werden wie das Web Archive.
+
+Einen passenden Driver ist unter https://github.com/hermes5/websolution/tree/master/hermes5/src/db/migration/drivers zu finden.
+
+=== Konfiguration Server ===
+
+Die Konfigurationdatei des Applikationsserver muss um System-Properties, Datasource und Security-Domain erweitert werden.
+
+System-Properties:
+<pre>
+    <system-properties>
+        <property name="s3.accessKey" value="nv"/>
+        <property name="s3.secretKey" value="nv"/>
+        <property name="hermes5logger" value="info"/>
+        <property name="searchIndexPath" value="/tmp/search"/>
+        <property name="s3.publicBucketUrl" value="http://localhost:8080/s3mock?url="/>
+        <property name="s3.use_local" value="true"/>
+        <property name="errors.showStackTrace" value="true"/>
+        <property name="use_docx4j" value="true"/>
+    </system-properties>
+</pre>
+
+Datasource
+<pre>
+                <datasource jta="true" jndi-name="java:jboss/datasource/Hermes5Database" pool-name="Hermes5DS" enabled="true" use-java-context="true" use-ccm="true">
+                    <connection-url>jdbc:mysql://localhost/hermes5</connection-url>
+                    <driver>mysql-connector-java-5.1.21.jar</driver>
+                    <pool>
+                        <min-pool-size>0</min-pool-size>
+                        <max-pool-size>10</max-pool-size>
+                    </pool>
+                    <security>
+                        <user-name>hermes5_db_admin</user-name>
+                        <password>Ihr Password</password>
+                    </security>
+                    <validation>
+                        <check-valid-connection-sql>select 1 from dual</check-valid-connection-sql>
+                    </validation>
+                </datasource>
+</pre>
+
+Security-Domain
+<pre>
+                <security-domain name="webpublisher" cache-type="default">
+                    <authentication>
+                        <login-module code="Database" flag="required">
+                            <module-option name="dsJndiName" value="java:jboss/datasource/Hermes5Database"/>
+                            <module-option name="principalsQuery" value="select passwd from USERS where login=?"/>
+                            <module-option name="rolesQuery" value="select role, 'Roles' from USER_ROLES where login=?"/>
+                            <module-option name="hashAlgorithm" value="MD5"/>
+                            <module-option name="hashEncoding" value="base64"/>
+                        </login-module>
+                    </authentication>
+                </security-domain>
+</pre>
+
+Ein komplettes Beispiel ist unter https://raw.githubusercontent.com/hermes5/websolution/master/hermes5/configuration/standalone.xml zu finden.
+
+
+
