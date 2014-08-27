@@ -1,5 +1,3 @@
-== Installation Laufzeitumgebung ==
-
 Nachfolgend wird die Installation der HERMES 5 Online Lösung auf Ubuntu beschrieben.
 
 Nach der Standardinstallation von Ubuntu (Server Image) folgende Entwicklungstools installieren
@@ -8,7 +6,7 @@ Nach der Standardinstallation von Ubuntu (Server Image) folgende Entwicklungstoo
 sudo apt-get install git default-sdk maven
 </pre>
 
-=== Datenbank ===
+== Datenbank ==
 
 Der MySQL steht als Ubuntu Package zur Verfügung und kann wie folgt installiert werden.
 <pre>
@@ -32,7 +30,7 @@ create user 'hermes5_db_user' identified by '<my-secret-pwd>';
 grant select, insert, update on hermes5.* to 'hermes5_db_user';
 </pre>
 
-=== J2EE Applikationsserver ===
+== J2EE Applikationsserver ==
 
 Die HERMES 5 Onlinelösung verwendet den JBoss Server [http://wildfly.org/ wildfly] als Applikationsserver. Leider steht der Server nicht als Ubuntu Package zur Verfügung. Kann jedoch mit folgenden Installationsscript von github einfach installiert werden.
 
