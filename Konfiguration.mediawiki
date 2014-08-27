@@ -1,4 +1,4 @@
-Nach der Installation der benötigten Software/Applikationsserver kann mit der Konfiguration der HERMES 5 Web Anwenderlösung begonnen werden.
+Nach der [[Installation|Installation]] der Grundsoftware, des Applikationsservers kann mit der Konfiguration der HERMES 5 Web Anwenderlösung begonnen werden.
 
 == Webanwendung ==
 
@@ -84,6 +84,7 @@ http://<Ihr Server>:<Port>/webpublisher/ aufrufen. Folgende Maske erscheint:
 * Password:
 
 Mittels aktiveren eines EPF Modells und Druck auf Button "Publizieren" werden die Inhalte für Webseiten "Verstehen" und "Anwenden" aufbereitet.
+
 
 Anschliessend kann durch Klicken auf "Verstehen" und "Anwenden" die HERMES 5 Methode angeschaut und neue Szenarien erstellt werden.
 
