@@ -6,6 +6,8 @@ Nach der Standardinstallation von Ubuntu (Server Image) folgende Entwicklungstoo
 sudo apt-get install git default-sdk maven
 </pre>
 
+Weiter geht es mit Datenbank und J2EE Server.
+
 == Datenbank ==
 
 Der MySQL steht als Ubuntu Package zur Verfügung und kann wie folgt installiert werden.
