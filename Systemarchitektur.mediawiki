@@ -111,10 +111,13 @@ Alle Dateien sind auf github.com im Repository https://github.com/hermes5/websol
 
 ==== Datenbank ====
 
-Als Datenbank wir MySQL (http://www.mysql.de/) verwendet.
+Als Datenbank wird MySQL (http://www.mysql.de/) verwendet.
 
 == ImplementationView ==
 
 === Layers und Packages ===
 
 === Komponenten ===
+
+== Data View ==
+
