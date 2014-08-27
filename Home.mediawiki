@@ -8,4 +8,4 @@ HERMES ist die Projektmanagementmethode für Projekte im Bereich der Informatik,
 * [[Entwicklungsumgebung|(Optional) Entwicklungsumgebung aufsetzen]]
 * [[Installation|Installation]]
 * [[Konfiguration|Konfiguration]]
-* [[Systemkonfiguration|Systemkonfiguration]]
+* [[Systemarchitektur|Systemarchitektur]]
