@@ -1,10 +1,10 @@
-== Installation Produktionsumgebung ==
+== Installation Laufzeitumgebung ==
 
 Nachfolgend wird die Installation der HERMES 5 Online Lösung auf Ubuntu beschrieben.
 
-Zusatzsoftware installieren
+Nach der Standardinstallation von Ubuntu (Server Image) folgende Entwicklungstools installieren
 <pre>
-# Java, Datenbank etc.
+# GIT, Java, Maven etc.
 sudo apt-get install git default-sdk maven
 </pre>
 
@@ -15,7 +15,7 @@ Der MySQL steht als Ubuntu Package zur Verfügung und kann wie folgt installiert
 sudo apt-get install mysql-server
 </pre>
 
-Bei Installationprozess muss ein Administratorpassword gesetzt werden, welche zum Einrichten der HERMES Datenbank verwendet werden muss.
+Bei Installationprozess muss ein Administratorpassword gesetzt werden, welche wieder zum Einrichten der HERMES Datenbank benötigt wird.
 
 HERMES Datenbank einrichten:
 <pre>
