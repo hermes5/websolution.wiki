@@ -1,0 +1,81 @@
+== Einleitung == 
+=== Zweck ===
+Das Systemarchitekturdokument beschreibt die Ist-Architektur des Hermes5 Online Systems.
+Dieses Dokument verwendet die „Kruchten 4+1“ Views, um die Architektur von Hermes5 Online zu beschreiben.
+
+=== Systemübersicht ===
+
+=== Definitionen, Akronyme und Abkürzungen ===
+
+Abkürzungen:
+* AWS	Amazon Web Services (Oberbegriff für alle Amazon Cloud Angebote
+* EPF	Ecliplse Process Framework
+* RDS	Amazon Relational Database Service
+* S3	Amazon Simple Storage Service
+
+== Use Case View ==
+Hermes5 Online soll die folgenden Ziele erfüllen: 
+Die Nutzer der HERMES Methode können diese auf eine einfache Art und Weise an die spezifischen Anforderungen des durchzuführenden Projektes anpassen.
+Die Beschreibungen der HERMES Projektvorgehen sind mehrsprachig (Landessprachen und Englisch) online publiziert und über eine XML Schnittstelle als Druckvorlage erhältlich.
+Die HERMES IT-Infrastruktur muss einen benutzerfreundlichen Prozess für die Übersetzung der Beschreibung von HERMES Projektmethoden anbieten.
+Die HERMES-Methodiker haben mit dem Web-Publisher eine zentralisierte, versionierte Ablage.
+
+=== Workflowübersicht ===
+Eine Workflowübersicht ist in der folgenden Darstellung gegeben.
+
+=== User Stories ===
+
+Hermes5 besteht aus vier fachlichen Submodulen:
+* Web-Publisher
+* Anwenderlösung
+* Online Publikation
+* Druck Publikation
+
+Die User Stories können stets einem der vier Submodule zugeordnet werden. Nachfolgend eine Auswahl von umgesetzten User Stories für die vier Submodule.
+
+==== Web Publisher ====
+
+* HERMES-16	 Ein Methodiker kann alle Dokumente anzeigen, damit man sieht, welche Dokumente übersetzt sind
+* HERMES-14	 Ein Methodiker kann einen Übersetzungsjob starten, um die Word-Dateien für die Übersetzer zu generieren und als Zip-Datei herunterzuladen
+* HERMES-6	 Ein Methodiker kann ein EPF-Modell als eine neue Modellversion importieren
+* etc.
+
+==== Anwenderlösung ====
+
+* HERMES-149	 Eine MS Projekt Vorlage nebst der Excel Vorlage erzeugen
+* HERMES-148	 XML Datei für Tool Entwickler zur Verfügung stellen
+* HERMES-23	 Als Projektleiter kann ich Metadaten wie Firma / Projektkürzel anpassen, damit diese in den Vorlagen integriert werden
+* etc.
+
+==== Online Publikation ====
+
+* HERMES-37	 Der Anwender kann eine Übersicht aller Ergebnisse ansehen
+* HERMES-30	 Der Anwender kann tabellarische Übersichten aller Phasen, Module und Aufgaben ansehen
+* HERMES-40	 Der Anwender kann bei der Online-Publikation die Liste der Szenarien ansehen
+* etc.
+
+==== Druck Publikation ====
+
+* HERMES-143	 Export nach PrintXML
+* HERMES-41	 Beschreibung der Schnittstelle als XML-Schema
+
+== Logical View ==
+Entities
+Eine Übersicht über die Hermes5 Entities ist in folgender Abbildung gegeben.
+
+Methodenelemente
+Die Methodenelemente entsprechen weitgehend den EPF Methodenelementen. Es wird nur eine Untermenge der EPF Methodenelemente verwendet und die Beziehungen sind für den gegebenen Anwendungsfall optimiert und die Bezeichnungen entsprechen den Hermes Bezeichnungen. CustomErgebnis, CustomAufgabe und CustomModul werden für die vom Benutzer in der Anwenderlösung hinzugefügten Ergebnisse verwendet.
+
+Welches Hermes Element welchem EPF Element entspricht ist in der folgenden Tabelle ersichtlich:
+<table>
+<tr><th>HERMES</th><th>EPF</th><th>Kommentar</th></tr>
+<tr><td>Aufgabe</td><td>Task</td><td></td></tr>
+
+<tr><td>Beschreibung	</td><td>Guidance	</td><td></td></tr> 
+<tr><td>Ergebnis	</td><td>Workproduct	 </td><td></td></tr>
+<tr><td>Kategorie	</td><td>Custom Category	</td><td></td></tr> 
+<tr><td>Modul	</td><td>Discipline	 </td><td></td></tr>
+<tr><td>Phase	</td><td>Phase	 </td><td></td></tr>
+<tr><td>Rolle	</td><td>Role	 </td><td></td></tr>
+<tr><td>Szenario	</td><td>Delivery Process/Method Configuration</td><td>Der Delivery Process entspricht dem Masterszenario. Mit den Method Configurations werden die eigentlichen Szenarien gebildet, indem Module aus dem Masterszenario entfernt werden.</td></tr>	
+</table>
