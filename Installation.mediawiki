@@ -15,7 +15,7 @@ Der MySQL steht als Ubuntu Package zur Verfügung und kann wie folgt installiert
 sudo apt-get install mysql-server
 </pre>
 
-Bei Installationprozess muss ein Administratorpassword gesetzt werden, welche wieder zum Einrichten der HERMES Datenbank benötigt wird.
+Bei Installationprozess muss ein Administratorpassword gesetzt werden, welches zum Einrichten der HERMES Datenbank benötigt wird.
 
 HERMES Datenbank einrichten:
 <pre>
