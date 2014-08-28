@@ -1,0 +1,30 @@
+== JDK 1.7 ==
+Installiere JDK 7 an einen beliebigen Ort
+Setze die JAVA_HOME Variable entsprechend dem ausgewählten Installationsort
+
+== Eclipse ==
+
+Zum Entpacken ist 7-Zip zu verwenden.
+Installiere Eclipse IDE (aktuelle Version Kepler Service Release 2).
+Stelle sicher, dass alle Encodings auf UTF-8 umgestellt werden. (unter Preferences nach Encoding suchen und überall UTF wählen.)
+Unter General -> Content Types -> Text -> Java Properties File auswählen und auch auf UTF-8 setzen (unbedingt Update Button drücken).
+
+Falls eGit noch nicht installiert ist, dieses unter Help -> Eclipse Marketplace installieren.
+Das Git Repository kann dann direkt von https://github.com/hermes5/websolution in Eclipse geclont werden. Geht am einfachsten via Wechsel auf GIT Perspective und Clone Repository.
+
+Zusätzlich ist m2e (Maven Integration for Eclipse) zu installieren. In Eclipse Marketplace nach m2e suchen.
+
+== Sourcen builden ==
+
+Nach dem clonen des Git Repositories von https://github.com/hermes5/websolution stehen folgende Projekte zur Verfügung:
+* hermes5 - Sourcen HERMES 5 Web Anwenderlösung
+* hermes5-epf-api - Eclipse EPF Model
+* hermes5-parent - gemeinsame Konfigurations- und Build-Dateien
+* hermes5-print-api - Sourcen für Export nach PrintXML (gedrucktes Buch)
+* hermes5-web-test - Verschiedene Tests welche zur Buildtime ausgefuehrt werden
+* websolution - Hauptprojekt mit zentraler Maven Build Datei (pom.xml).
+
+Maven Build Datei aus websolution/pom.xml mittels rechter Maustaste -> Run As -> Maven build ausführen. Das Web Archive für die Installation wird unter hermes5/target/hermes5.war erstellt.
+
+'''-> Weiter geht es mit [[Installation|Installation]]'''
+
