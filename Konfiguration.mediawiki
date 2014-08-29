@@ -86,7 +86,7 @@ http://<Ihr Server>:<Port>/webpublisher/ aufrufen. Folgende Maske erscheint:
 Mittels aktiveren eines EPF Modells und Druck auf Button "Publizieren" werden die Inhalte für Webseiten "Verstehen" und "Anwenden" aufbereitet.
 
 
-Anschliessend kann durch Klicken auf "Verstehen" und "Anwenden" die HERMES 5 Methode angeschaut und neue Szenarien erstellt werden.
+Unter dem Tab "Verstehen" stehen die Methodeninhalte zur Verfügung und unter dem Tab "Anwenden" können neue Szenarien erstellt werden.
 
 
 
