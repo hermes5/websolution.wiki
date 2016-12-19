@@ -74,6 +74,65 @@ Security-Domain
 
 Ein komplettes Beispiel ist unter https://raw.githubusercontent.com/hermes5/websolution/master/hermes5/configuration/standalone.xml zu finden.
 
+=== Konfiguration Sprache, Logo ===
+
+Neben der Konfiguration des J2EE Server kann auch Sprache, Logo etc. angepasst werden.
+
+Dies geschieht durch einfaches Ausstauschen von Dateien und Neucompilierung der Applikation mit Maven.
+
+Beispiel:
+
+<pre>
+# Clonen des HERMES 5 websolution
+cd /opt
+git clone https://github.com/hermes5/websolution.git
+</pre>
+
+Austauschen z.B. der Sprachedatei messages_de.properties mit einer anderen Sprachevariante, z.B. durch einfaches kopieren.
+Die Sprachdatei befindet sich im Verzeichnis:
+<pre>
+/opt/websolution/hermes5/src/main/resources/ch/admin/isb/hermes5/i18n/messages_de.properties
+</pre>
+
+Ändern der Logo's, durch einfaches Ersetzen der Dateien im Verzeichnis:
+<pre>
+/opt/websolution/hermes5/src/main/webapp/resources/images
+</pre>
+
+Dabei müssen die Dateien folgende Format aufweisen:
+* logo.jpg - 241 x 103 Pixel
+* HERMES_Internet_Manual.png - 1024 x 104 Pixel 
+
+Alternativ zu einer fixen Pixelgrösse kann in der CSS Datei style.css die neue Grösse angegeben werden. Die Höhe beider Images muss gleich sein:
+<pre>
+	#web-header-div {
+		width: 960px;
+		height: 104px;
+		margin: 0;
+		background: url(/resources/images/HERMES_Internet_Manual.png) no-repeat
+			right;
+		border: 0;
+		padding: 0;
+	}
+	
+	#web-header-logo {
+		width: 300px;
+		height: 104px;
+		margin: 0;
+		background: url(/resources/images/logo.jpg) no-repeat left top;
+		border: 0;
+		padding: 0;
+	}
+</pre>
+	
+Die Datei befindet sich im Verzeichnis:
+<pre>
+/opt/websolution/hermes5/src/main/webapp/resources/css$
+</pre>
+
+Anschliessend ist die Applikation neu zu Compilieren (mvn clean packages) und die erstellte WAR Datei im /opt/websolution/hermes5/target Verzeichnis nach Wildfly zu kopieren.
+
+
 == Web Anwenderlösung ==
 
 http://<Ihr Server>:<Port>/webpublisher/ aufrufen. Folgende Maske erscheint:
